@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Simples</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #1b0b3f; 
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .calculadora {
+      background: #663c9a;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .calculadora h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+
+    #resultado {
+      width: 100%;
+      height: 50px;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 15px;
+      padding: 5px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 60px;
+      height: 60px;
+      margin: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #e0e0e0;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: #d0d0d0;
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+      transform: scale(0.95);
+      background: #b0b0b0;
+    }
+
+    #historico {
+      margin-top: 15px;
+      text-align: left;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 5px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+    }
+
+    #historico p {
+      margin: 2px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculadora">
+    <h1>Calculadora</h1>
+
+    <input type="text" id="resultado" disabled>
+    <br>
+
+    <button onclick="insert('7')">7</button>
+    <button onclick="insert('8')">8</button>
+    <button onclick="insert('9')">9</button>
+    <button onclick="insert('/')">/</button>
+    <br>
+
+    <button onclick="insert('4')">4</button>
+    <button onclick="insert('5')">5</button>
+    <button onclick="insert('6')">6</button>
+    <button onclick="insert('*')">*</button>
+    <br>
+
+    <button onclick="insert('1')">1</button>
+    <button onclick="insert('2')">2</button>
+    <button onclick="insert('3')">3</button>
+    <button onclick="insert('-')">-</button>
+    <br>
+
+    <button onclick="insert('0')">0</button>
+    <button onclick="insert('.')">.</button>
+    <button onclick="calcular()">=</button>
+    <button onclick="insert('+')">+</button>
+    <br>
+
+    <button onclick="limpar()">C</button>
+
+    <div id="historico"></div>
+  </div>
+
+  <script>
+    // Função para inserir números ou operadores no visor
+    function insert(num) {
+      document.getElementById('resultado').value += num;
+    }
+
+    // Função para limpar o visor
+    function limpar() {
+      document.getElementById('resultado').value = "";
+    }
+
+    // Função para calcular o que está no visor e adicionar ao histórico
+    function calcular() {
+      let expressao = document.getElementById('resultado').value;
+      if(expressao) {
+        let resultado = eval(expressao); // calcula a expressão
+        document.getElementById('resultado').value = resultado;
+
+        // Adiciona ao histórico
+        const hist = document.getElementById('historico');
+        const novoItem = document.createElement('p');
+        novoItem.textContent = `${expressao} = ${resultado}`;
+        hist.appendChild(novoItem);
+      }
+    }
+
+    // 🔹 Suporte ao teclado
+    document.addEventListener("keydown", function(event) {
+      const tecla = event.key;// Captura a tecla pressionada
+
+      if(!isNaN(tecla) || ["+","-","*","/","."].includes(tecla)) {
+        insert(tecla); //teclas númericas de (0 a 9) ou operador (+ - * / .) Captura a tecla pressionada e adiciona no visor
+      } else if(tecla === "Enter") {
+        calcular();// Se a tecla for "Enter", calcula o resultado
+      } else if(tecla === "Backspace") {
+        document.getElementById('resultado').value =
+          document.getElementById('resultado').value.slice(0, -1); //Se a tecla for "Backspace", apaga o último caractere
+      } else if(tecla.toLowerCase() === "c") {
+        limpar();//Se a tecla for "C" (maiúscula ou minúscula), limpa o visor
+      }
+    });
+  </script>
+</body>
+</html>
+
+
